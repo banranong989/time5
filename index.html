@@ -147,20 +147,6 @@
       }
     }
 
-    /* Layout Grid */
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-6);
-      align-items: start;
-    }
-
-    @media (min-width: 960px) {
-      .workspace-grid {
-        grid-template-columns: 380px 1fr;
-      }
-    }
-
     /* Cards */
     .card {
       background: var(--surface);
@@ -680,7 +666,6 @@
 
     .card,
     .storage-card,
-    .workspace-grid > *,
     .storage-grid > * {
       min-width: 0;
     }
@@ -734,14 +719,7 @@
         gap: var(--space-4);
       }
 
-      /* Put check-in form & patrol logs first on portrait mobile */
-      .workspace-grid {
-        order: 1;
-        gap: var(--space-4);
-      }
-
       .storage-grid {
-        order: 2;
         gap: var(--space-3);
       }
 
@@ -960,6 +938,59 @@
   </header>
 
   <main class="container">
+    <!-- Check-in Form -->
+    <section class="card" aria-labelledby="formHeading">
+      <div class="card-header">
+        <h2 class="card-title" id="formHeading">ลงเวลาตรวจตรา</h2>
+      </div>
+      <div class="card-body">
+        <form id="checkinForm" class="form-stack" novalidate>
+          <div class="field">
+            <label for="inspectorSelect">ชื่อผู้ตรวจ<span class="required-mark">*</span></label>
+            <select id="inspectorSelect" name="inspectorSelect" class="select" required>
+              <option value="">-- เลือกชื่อผู้ตรวจ --</option>
+              <option value="นายพิเชษฐ์ พรหมเพชร">นายพิเชษฐ์ พรหมเพชร</option>
+              <option value="นายศตวรรษ ไชยพร">นายศตวรรษ ไชยพร</option>
+              <option value="__custom__">เพิ่มด้วยตนเอง</option>
+            </select>
+            <div id="customInspectorWrap" class="custom-inspector-wrap" hidden>
+              <input
+                type="text"
+                id="inspectorInput"
+                name="inspector"
+                class="input"
+                placeholder="ระบุชื่อ-นามสกุล เจ้าหน้าที่ รปภ."
+                autocomplete="name"
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="checkpointInput">จุดตรวจ<span class="required-mark">*</span></label>
+            <input
+              type="text"
+              id="checkpointInput"
+              name="checkpoint"
+              class="input"
+              value="จุดที่ 5 (ศาลาอเนกประสงค์)"
+              readonly
+              aria-readonly="true"
+            >
+          </div>
+
+          <div id="formError" class="form-error" role="alert"></div>
+
+          <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="submitBtnLabel">บันทึกเวลาตรวจตรา</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
     <!-- Firebase Realtime Database Status Bar -->
     <div class="storage-grid">
       <section class="storage-card storage-card--firebase" aria-label="สถานะฐานข้อมูลเรียลไทม์">
@@ -980,107 +1011,51 @@
       </section>
     </div>
 
-    <!-- Main Workspace: Check-in Form + Log Table -->
-    <div class="workspace-grid">
-      <!-- Check-in Form -->
-      <section class="card" aria-labelledby="formHeading">
-        <div class="card-header">
-          <h2 class="card-title" id="formHeading">ลงเวลาตรวจตรา</h2>
+    <!-- Patrol Log Table -->
+    <section class="card" aria-labelledby="logHeading">
+      <div class="card-header">
+        <h2 class="card-title" id="logHeading">รายการลงเวลาตรวจตรา</h2>
+        <div class="action-bar">
+          <button type="button" id="copyCsvBtn" class="btn btn-secondary btn-sm" disabled>
+            คัดลอกข้อมูล CSV
+          </button>
+          <button type="button" id="downloadCsvBtn" class="btn btn-primary btn-sm" disabled>
+            ดาวน์โหลดไฟล์ CSV
+          </button>
+          <button type="button" id="archiveClearBtn" class="btn btn-outline-danger btn-sm" disabled>
+            สำรอง CSV และล้างข้อมูลเก่า
+          </button>
         </div>
-        <div class="card-body">
-          <form id="checkinForm" class="form-stack" novalidate>
-            <div class="field">
-              <label for="inspectorSelect">ชื่อผู้ตรวจ<span class="required-mark">*</span></label>
-              <select id="inspectorSelect" name="inspectorSelect" class="select" required>
-                <option value="">-- เลือกชื่อผู้ตรวจ --</option>
-                <option value="นายพิเชษฐ์ พรหมเพชร">นายพิเชษฐ์ พรหมเพชร</option>
-                <option value="นายศตวรรษ ไชยพร">นายศตวรรษ ไชยพร</option>
-                <option value="__custom__">เพิ่มด้วยตนเอง</option>
-              </select>
-              <div id="customInspectorWrap" class="custom-inspector-wrap" hidden>
-                <input
-                  type="text"
-                  id="inspectorInput"
-                  name="inspector"
-                  class="input"
-                  placeholder="ระบุชื่อ-นามสกุล เจ้าหน้าที่ รปภ."
-                  autocomplete="name"
-                >
-              </div>
-            </div>
+      </div>
 
-            <div class="field">
-              <label for="checkpointInput">จุดตรวจ<span class="required-mark">*</span></label>
-              <input
-                type="text"
-                id="checkpointInput"
-                name="checkpoint"
-                class="input"
-                value="จุดที่ 5 (ศาลาอเนกประสงค์)"
-                readonly
-                aria-readonly="true"
-              >
-            </div>
-
-            <div id="formError" class="form-error" role="alert"></div>
-
-            <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span id="submitBtnLabel">บันทึกเวลาตรวจตรา</span>
-            </button>
-          </form>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
         </div>
-      </section>
+        <p class="empty-title">ยังไม่มีรายการลงเวลาตรวจตรา</p>
+        <p class="empty-desc">กรอกชื่อผู้ตรวจและกดปุ่ม "บันทึกเวลาตรวจตรา" เพื่อเริ่มเก็บข้อมูล</p>
+      </div>
 
-      <!-- Patrol Log Table -->
-      <section class="card" aria-labelledby="logHeading">
-        <div class="card-header">
-          <h2 class="card-title" id="logHeading">รายการลงเวลาตรวจตรา</h2>
-          <div class="action-bar">
-            <button type="button" id="copyCsvBtn" class="btn btn-secondary btn-sm" disabled>
-              คัดลอกข้อมูล CSV
-            </button>
-            <button type="button" id="downloadCsvBtn" class="btn btn-primary btn-sm" disabled>
-              ดาวน์โหลดไฟล์ CSV
-            </button>
-            <button type="button" id="archiveClearBtn" class="btn btn-outline-danger btn-sm" disabled>
-              สำรอง CSV และล้างข้อมูลเก่า
-            </button>
-          </div>
-        </div>
-
-        <div id="emptyState" class="empty-state">
-          <div class="empty-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-          </div>
-          <p class="empty-title">ยังไม่มีรายการลงเวลาตรวจตรา</p>
-          <p class="empty-desc">กรอกชื่อผู้ตรวจและกดปุ่ม "บันทึกเวลาตรวจตรา" เพื่อเริ่มเก็บข้อมูล</p>
-        </div>
-
-        <div id="tableWrap" class="table-wrap" hidden>
-          <table>
-            <thead>
-              <tr>
-                <th class="col-num">#</th>
-                <th>วันที่ / เวลา</th>
-                <th>จุดตรวจ</th>
-                <th>ชื่อผู้ตรวจ</th>
-                <th class="col-actions">จัดการ</th>
-              </tr>
-            </thead>
-            <tbody id="logTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
+      <div id="tableWrap" class="table-wrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th class="col-num">#</th>
+              <th>วันที่ / เวลา</th>
+              <th>จุดตรวจ</th>
+              <th>ชื่อผู้ตรวจ</th>
+              <th class="col-actions">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <!-- In-page CSV Copy Modal (fallback if clipboard permission is restricted) -->

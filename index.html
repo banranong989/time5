@@ -217,8 +217,7 @@
     }
 
     .input,
-    .select,
-    .textarea {
+    .select {
       width: 100%;
       font: inherit;
       font-size: 15px;
@@ -231,8 +230,7 @@
     }
 
     .input:focus,
-    .select:focus,
-    .textarea:focus {
+    .select:focus {
       outline: none;
       border-color: var(--brand);
       box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15);
@@ -254,107 +252,9 @@
       margin-top: var(--space-2);
     }
 
-    .textarea {
-      resize: vertical;
-      min-height: 76px;
-    }
-
     .field-hint {
       font-size: 12.5px;
       color: var(--muted);
-    }
-
-    /* Segmented Radio for Status */
-    .status-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-2);
-    }
-
-    .status-option {
-      position: relative;
-    }
-
-    .status-option input {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-    }
-
-    .status-label {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: center;
-    }
-
-    .status-option input:focus-visible + .status-label {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    .status-option input[value="ปกติ"]:checked + .status-label {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .status-option input[value="พบเหตุผิดปกติ"]:checked + .status-label {
-      background: var(--warn-bg);
-      border-color: #d97706;
-      color: var(--warn-ink);
-    }
-
-    /* File Input */
-    .file-box {
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: var(--space-3);
-      background: var(--surface-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-
-    .file-input {
-      font: inherit;
-      font-size: 13.5px;
-      color: var(--muted);
-      width: 100%;
-    }
-
-    .file-selected {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-      font-size: 13px;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 10px;
-    }
-
-    .file-selected.is-visible {
-      display: flex;
-    }
-
-    .file-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .form-error {
@@ -556,50 +456,12 @@
       width: 84px;
     }
 
-    .status-pill {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .status-normal {
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-    }
-
-    .status-abnormal {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-    }
-
     .note-text {
       display: block;
       margin-top: 4px;
       font-size: 13px;
       color: var(--muted);
       word-break: break-word;
-    }
-
-    .attachment-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12.5px;
-      color: var(--brand);
-      background: var(--brand-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
-      max-width: 160px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .muted-dash {
-      color: #94a3b8;
     }
 
     /* Empty State */
@@ -900,15 +762,9 @@
 
       /* Prevent iOS Safari zoom & ensure comfortable >= 44px touch targets */
       .input,
-      .select,
-      .textarea {
+      .select {
         font-size: 16px;
         padding: 12px;
-      }
-
-      .status-label {
-        min-height: 46px;
-        font-size: 15px;
       }
 
       .btn {
@@ -1066,21 +922,6 @@
         color: var(--muted);
       }
 
-      tbody td:nth-child(5) {
-        grid-column: 1 / -1;
-        grid-row: 4;
-        margin-top: 2px;
-      }
-
-      tbody td:nth-child(6) {
-        grid-column: 1 / -1;
-        grid-row: 5;
-      }
-
-      .attachment-tag {
-        max-width: 100%;
-      }
-
       /* Bottom-sheet modal on portrait mobile */
       .modal-backdrop {
         align-items: flex-end;
@@ -1181,42 +1022,6 @@
               >
             </div>
 
-            <div class="field">
-              <label>สถานะการตรวจตรา</label>
-              <div class="status-group" role="radiogroup" aria-label="สถานะการตรวจตรา">
-                <div class="status-option">
-                  <input type="radio" id="statusNormal" name="status" value="ปกติ" checked>
-                  <label for="statusNormal" class="status-label">ปกติ</label>
-                </div>
-                <div class="status-option">
-                  <input type="radio" id="statusAbnormal" name="status" value="พบเหตุผิดปกติ">
-                  <label for="statusAbnormal" class="status-label">พบเหตุผิดปกติ</label>
-                </div>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="noteInput">หมายเหตุ (ไม่บังคับ)</label>
-              <textarea
-                id="noteInput"
-                name="note"
-                class="textarea"
-                placeholder="รายละเอียดเพิ่มเติม เช่น ไฟส่องสว่าง ประตู หรือเหตุการณ์ที่พบ"
-              ></textarea>
-            </div>
-
-            <div class="field">
-              <label for="fileInput">แนบไฟล์ / รูปภาพหลักฐาน (ไม่บังคับ)</label>
-              <div class="file-box">
-                <input type="file" id="fileInput" class="file-input" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx">
-                <div id="fileSelectedBox" class="file-selected">
-                  <span id="fileSelectedName" class="file-name"></span>
-                  <button type="button" id="clearFileBtn" class="btn btn-ghost-danger btn-sm">ล้างไฟล์</button>
-                </div>
-                <span class="field-hint">บันทึกชื่อไฟล์ไว้ในรายการตรวจตราเพื่อใช้อ้างอิงตอนอัปโหลดขึ้น workD Storage</span>
-              </div>
-            </div>
-
             <div id="formError" class="form-error" role="alert"></div>
 
             <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
@@ -1268,8 +1073,6 @@
                 <th>วันที่ / เวลา</th>
                 <th>จุดตรวจ</th>
                 <th>ชื่อผู้ตรวจ</th>
-                <th>สถานะ / หมายเหตุ</th>
-                <th>ไฟล์แนบ</th>
                 <th class="col-actions">จัดการ</th>
               </tr>
             </thead>
@@ -1350,11 +1153,6 @@
       const customInspectorWrap = document.getElementById('customInspectorWrap');
       const inspectorInput = document.getElementById('inspectorInput');
       const checkpointInput = document.getElementById('checkpointInput');
-      const noteInput = document.getElementById('noteInput');
-      const fileInput = document.getElementById('fileInput');
-      const fileSelectedBox = document.getElementById('fileSelectedBox');
-      const fileSelectedName = document.getElementById('fileSelectedName');
-      const clearFileBtn = document.getElementById('clearFileBtn');
       const formError = document.getElementById('formError');
       const submitBtn = document.getElementById('submitBtn');
       const submitBtnLabel = document.getElementById('submitBtnLabel');
@@ -1569,25 +1367,16 @@
 
         const rowsHtml = records.map(function (rec, idx) {
           const { dateStr, timeStr } = formatThaiDateTime(rec.timestamp);
-          const statusClass = rec.status === 'พบเหตุผิดปกติ' ? 'status-abnormal' : 'status-normal';
-          const noteHtml = rec.note
-            ? '<span class="note-text">' + escapeHtml(rec.note) + '</span>'
-            : '';
           const syncHint = rec.pendingSync
             ? '<span class="note-text">ยังไม่ซิงก์ Firebase (เก็บในเครื่อง)</span>'
             : '';
-          const attachmentHtml = rec.attachmentName
-            ? '<span class="attachment-tag" title="' + escapeHtml(rec.attachmentName) + '">' + escapeHtml(rec.attachmentName) + '</span>'
-            : '<span class="muted-dash">-</span>';
 
           return (
             '<tr>' +
               '<td class="col-num">' + (records.length - idx) + '</td>' +
               '<td class="col-time"><strong>' + escapeHtml(timeStr) + '</strong><br><span class="field-hint">' + escapeHtml(dateStr) + '</span></td>' +
-              '<td>' + escapeHtml(rec.checkpoint) + '</td>' +
+              '<td>' + escapeHtml(rec.checkpoint) + syncHint + '</td>' +
               '<td><strong>' + escapeHtml(rec.inspector) + '</strong></td>' +
-              '<td><span class="status-pill ' + statusClass + '">' + escapeHtml(rec.status) + '</span>' + noteHtml + syncHint + '</td>' +
-              '<td>' + attachmentHtml + '</td>' +
               '<td class="col-actions">' +
                 '<button type="button" class="btn btn-ghost-danger" data-delete-id="' + escapeHtml(rec.id) + '" aria-label="ลบรายการนี้">ลบ</button>' +
               '</td>' +
@@ -1597,23 +1386,6 @@
 
         logTableBody.innerHTML = rowsHtml;
       }
-
-      // File Input Preview
-      fileInput.addEventListener('change', function () {
-        if (fileInput.files && fileInput.files.length > 0) {
-          fileSelectedName.textContent = fileInput.files[0].name;
-          fileSelectedBox.classList.add('is-visible');
-        } else {
-          fileSelectedName.textContent = '';
-          fileSelectedBox.classList.remove('is-visible');
-        }
-      });
-
-      clearFileBtn.addEventListener('click', function () {
-        fileInput.value = '';
-        fileSelectedName.textContent = '';
-        fileSelectedBox.classList.remove('is-visible');
-      });
 
       // Inspector Dropdown Toggle for Custom Name
       inspectorSelect.addEventListener('change', function () {
@@ -1638,12 +1410,6 @@
           : selectedInspector.trim();
         const checkpoint = FIXED_CHECKPOINT;
         checkpointInput.value = FIXED_CHECKPOINT;
-        const statusEl = form.querySelector('input[name="status"]:checked');
-        const status = statusEl ? statusEl.value : 'ปกติ';
-        const note = noteInput.value.trim();
-        const attachmentName = (fileInput.files && fileInput.files.length > 0)
-          ? fileInput.files[0].name
-          : '';
 
         if (!selectedInspector) {
           formError.textContent = 'กรุณาเลือกชื่อผู้ตรวจก่อนบันทึกเวลา';
@@ -1663,10 +1429,7 @@
           id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
           timestamp: new Date().toISOString(),
           checkpoint: checkpoint,
-          inspector: inspector,
-          status: status,
-          note: note,
-          attachmentName: attachmentName
+          inspector: inspector
         };
 
         submitBtn.disabled = true;
@@ -1723,12 +1486,6 @@
         saveRecords();
         renderTable();
 
-        // Reset note, status to normal, and file input; keep checkpoint for convenience
-        noteInput.value = '';
-        document.getElementById('statusNormal').checked = true;
-        fileInput.value = '';
-        fileSelectedName.textContent = '';
-        fileSelectedBox.classList.remove('is-visible');
         if (inspectorSelect.value === '__custom__') {
           inspectorInput.focus();
         } else {
@@ -1777,7 +1534,7 @@
 
       function buildCsvContent(targetList) {
         const list = Array.isArray(targetList) ? targetList : records;
-        const headers = ['ลำดับ', 'วันที่', 'เวลา', 'จุดตรวจ', 'ชื่อผู้ตรวจ', 'สถานะ', 'หมายเหตุ', 'ไฟล์แนบ'];
+        const headers = ['ลำดับ', 'วันที่', 'เวลา', 'จุดตรวจ', 'ชื่อผู้ตรวจ'];
         const lines = [headers.map(csvEscape).join(',')];
 
         list.forEach(function (rec, idx) {
@@ -1787,10 +1544,7 @@
             dateStr,
             timeStr,
             rec.checkpoint,
-            rec.inspector,
-            rec.status,
-            rec.note,
-            rec.attachmentName
+            rec.inspector
           ];
           lines.push(row.map(csvEscape).join(','));
         });
